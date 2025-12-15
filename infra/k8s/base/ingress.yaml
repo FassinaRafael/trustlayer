@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: trustlayer-ingress
+  namespace: default
+  annotations:
+    konghq.com/strip-path: 'true'
+    # AQUI ESTÁ A MÁGICA: Listamos os dois plugins separados por vírgula
+    konghq.com/plugins: global-rate-limit, key-auth
+spec:
+  ingressClassName: kong
+  rules:
+  - http:
+      paths:
+      - path: /api/echo
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: echo-service
+            port:
+              number: 80
